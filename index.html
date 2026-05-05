@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Mapping the Mind | Nguyễn Văn Thắng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --accent: #2c6e5c;
+            --accent-light: #e0f0ea;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+        body { font-family: 'Inter', sans-serif; background: #eef2f9; height: 100vh; overflow: hidden; font-size: 0.8rem; color: #1e2f3c; }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section { width: 50%; background: #fff; overflow-y: auto; padding: 1.6rem 1.8rem; border-right: 1px solid var(--border-light); box-shadow: 2px 0 12px rgba(0,0,0,0.02); }
+        .quiz-section { width: 50%; background: #f8fafd; overflow-y: auto; padding: 1.6rem 1.5rem; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e9ecef; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        h1 { font-family: 'Merriweather', serif; font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, #1f3b4c, #2c5a6e); background-clip: text; -webkit-background-clip: text; color: transparent; margin-bottom: 0.4rem; letter-spacing: -0.2px; text-align: center; }
+        .brand-link { display: inline-flex; align-items: center; gap: 8px; background: #f1f5f9; padding: 5px 14px; border-radius: 60px; font-weight: 500; font-size: 0.7rem; color: #1e5f7a; text-decoration: none; transition: 0.2s; margin-bottom: 1rem; }
+        .brand-group { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin: 0.3rem 0 0.8rem; }
+        .badge-passage { background: #eef2fa; padding: 5px 12px; border-radius: 60px; font-size: 0.65rem; font-weight: 500; color: #2c5a6e; }
+        p { font-family: 'Merriweather', serif; font-size: 0.75rem; line-height: 1.65; margin-bottom: 0.9rem; text-align: justify; }
+        strong { color: #1f4e5c; font-weight: 700; }
+        .quiz-card { background: var(--quiz-bg); border-radius: 22px; margin-bottom: 24px; padding: 1.1rem 1.3rem; box-shadow: var(--card-shadow); border: 1px solid #eef2f8; }
+        .section-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.8rem; color: #1f3e48; border-left: 4px solid var(--accent); padding-left: 10px; }
+        .yn-question, .mc-question, .ending-question { margin-bottom: 1rem; border-bottom: 1px solid #eef2f8; padding-bottom: 0.7rem; }
+        .question-text { font-weight: 600; font-size: 0.75rem; margin-bottom: 6px; color: #1e2f3c; }
+        .radio-group { display: flex; gap: 16px; margin: 5px 0 8px; flex-wrap: wrap; }
+        .radio-group label { font-size: 0.7rem; font-weight: 500; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+        .mc-group { display: flex; gap: 20px; flex-wrap: wrap; margin: 5px 0; }
+        .ending-select { width: 80px; padding: 5px; border-radius: 30px; border: 1px solid #cbd5e1; background: white; font-size: 0.7rem; margin-left: 10px; }
+        .btn-submit { background: var(--accent); color: white; border: none; padding: 10px 18px; border-radius: 44px; font-weight: 700; font-size: 0.75rem; cursor: pointer; width: 100%; transition: 0.2s; margin-top: 12px; box-shadow: 0 2px 6px rgba(44,156,110,0.2); }
+        .btn-submit:hover { background: #1e5a48; transform: scale(0.98); }
+        .score-area { background: linear-gradient(105deg, #1f3e48, #17323b); border-radius: 40px; padding: 10px 18px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: 600; font-size: 0.8rem; }
+        .reset-quiz { background: rgba(255,255,245,0.2); border: none; color: white; border-radius: 40px; padding: 5px 14px; cursor: pointer; font-size: 0.7rem; transition: 0.2s; }
+        .reset-quiz:hover { background: rgba(255,255,245,0.35); }
+        .explanation-box { background: #eef2f9; border-radius: 16px; padding: 10px 14px; font-size: 0.7rem; margin-top: 8px; border-left: 4px solid var(--accent); display: none; line-height: 1.45; }
+        .explanation-box.show { display: block; }
+        hr { margin: 14px 0; border-color: #e2e9f0; }
+        @media (max-width: 950px) { body { overflow: auto; height: auto; } .dashboard { flex-direction: column; } .reading-section, .quiz-section { width: 100%; height: auto; border-right: none; } }
+        .subtitle { text-align: center; font-style: italic; font-size: 0.75rem; margin-top: -0.2rem; margin-bottom: 1rem; color: #4a6f7e; }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT: READING PASSAGE (Mapping the Mind) -->
+    <div class="reading-section">
+        <div>
+            <h1><i class="fas fa-brain"></i> Mapping the Mind</h1>
+            <div class="subtitle">Dr. Simon Hanson reviews Rita Carter's book</div>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> Nguyễn Văn Thắng - Academic Reading</a>
+                <span class="badge-passage"><i class="fas fa-book-open"></i> Book review</span>
+            </div>
+        </div>
+
+        <!-- Removed the standalone bold lines as requested -->
+        
+        <p>The often-used phrase "I believe it when I see it" betrays a very intimate fact of human nature. We are visual creatures and rely on sight to serve as a judge of what is real and what is not. When discussing the intricacies of the human mind, for most of society's existence, things have not been visible; we have, for the most part, relied on intangible concepts, metaphors, and words to explore our inner psyche. I have no idea what my ego looks like. I must have one because it can be hurt or appeased by how others treat me. But how do I know it really exists?</p>
+
+        <p>Recent progress in brain research and neuroimaging is changing all of this. With our modern technology of functional imaging, we can now look at the brain as it is working and attribute activation in certain areas of the brain to behaviors, thoughts, and feelings. In essence, our new tools are prompting new thoughts on who we are and how we are organized. Rita Carter's book, Mapping the Mind, explores these issues and exploits science's ability to look into our heads as a tool to examine who we are.</p>
+
+        <p>In its most basic form, Carter's book serves as a very accessible introduction to the subject of neuroanatomy, a subject most of us would not appreciate fully without investing in a semester of medical school. Mapping the Mind uses beautifully rendered three-dimensional computer images of the brain to explain anatomical structures and pathways. The presentation style acknowledges our natural bias towards perceiving and learning information visually. Presenting the concept of a brain area devoted to maintaining attention by calling it the "anterior cingulate cortex" would probably put most readers to sleep while their brains struggled to use that area to focus on what the name meant. Showing the reader a three-dimensionally-oriented area that easily translates to a place we can point to on our skulls grounds the anatomical vocabulary in something we can all understand — our own heads.</p>
+
+        <p>In spite of the title, however, the book is not an exact map or a reference guide. Its chapters cover concepts such as perception, emotions, memory, and higher consciousness, and are best read rather than referenced. The book, beautifully accented with brain-oriented artwork of both pure aesthetic and illustrative value, walks a pleasing line between college textbook and coffee table art book, describing the subtle nuances of vision, language, thought, and feeling with science and art.</p>
+
+        <p>While the art requires no explanations, Carter uses her background as a journalist to keep the reader engaged in the science. Factual support in the form of documented cases is liberally employed to show the abstract concepts in recognizable behaviors and consequences we can all relate to. For example, in describing brain circuitry involved in controlling anger, Carter uses familiar situations, like suppressing anger when we feel we have been insulted, to illustrate the neuroscience involved. She follows with a discussion of children's emotional maturity, pointing out that in children, the areas involved in inhibition of anger are not as well developed as in adults, providing an explanation for the tantrums of a six-year-old. Carter presents the science in an engaging yet factual manner, allowing people to draw their own conclusions and connect the dots between scientific discovery and what it means in our daily lives.</p>
+
+        <p>By presenting neuroscience in this manner, Mapping the Mind seems to aim itself at an audience that is often forgotten: the general reader who wants to know more about a specific area of scientific study. From a scientific perspective, danger often lurks when writing for a general audience as scientific credibility can be sacrificed in order to keep readers engaged. Carter circumvents this problem by including the participation of research scientists in the writing. The book is littered with short directed essays written by specialists in specific areas of brain research.</p>
+
+        <p>One of my favorite features of the book is the optical illusions. As a teacher, I am always searching for ways to make information relevant to the reader. Mapping the Mind does this by peppering appropriate chapters with optical illusions that illustrate how the brain processes information. These delicious enigmas do not stand alone as supplementary information or unrelated facts but are accompanied by textual explanations and insights into what causes the perceptual incongruities. I found many of these explanations so good at conveying basic brain principles that I borrowed some of them for use in lectures.</p>
+
+        <p>From our unique place in history, we can, at present, use our overly developed neo-cortex in combination with the tools of science to examine our own minds at work. Our journey is to try and figure out who we are. Rather than providing us with an academic textbook, Mapping the Mind serves as a sort of kiosk map saying "you are here" with a big red dot. Mapping the Mind shows us where we are by giving us a snapshot of how we work. There are many books out there that explain the mind. The unique perspective of this book is that it uses the brain itself to guide the journey.</p>
+    </div>
+
+    <!-- RIGHT: QUIZ SECTION -->
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 14</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container">
+            <!-- Questions 27–32: YES/NO/NOT GIVEN -->
+            <div class="quiz-card">
+                <div class="section-title">📌 Questions 27–32</div>
+                <div style="background:#f0f4fa; padding:10px; border-radius:18px; margin-bottom:14px; font-size:0.7rem;">
+                    Do the following statements agree with the claims of the writer in Reading Passage?<br>
+                    Write <strong>YES</strong> if the statement agrees, <strong>NO</strong> if it contradicts, <strong>NOT GIVEN</strong> if impossible to say.
+                </div>
+
+                <div class="yn-question" id="q27-container">
+                    <div class="question-text"><strong>27.</strong> Our sense of what is real is independent of what we can see.</div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="q27" value="YES"> YES</label>
+                        <label><input type="radio" name="q27" value="NO"> NO</label>
+                        <label><input type="radio" name="q27" value="NOTGIVEN"> NOT GIVEN</label>
+                    </div>
+                    <div id="exp-27" class="explanation-box"></div>
+                </div>
+                <div class="yn-question" id="q28-container">
+                    <div class="question-text"><strong>28.</strong> The ego must exist because its reaction can be felt.</div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="q28" value="YES"> YES</label>
+                        <label><input type="radio" name="q28" value="NO"> NO</label>
+                        <label><input type="radio" name="q28" value="NOTGIVEN"> NOT GIVEN</label>
+                    </div>
+                    <div id="exp-28" class="explanation-box"></div>
+                </div>
+                <div class="yn-question" id="q29-container">
+                    <div class="question-text"><strong>29.</strong> The illustrations in <em>Mapping the Mind</em> are in vibrant colours.</div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="q29" value="YES"> YES</label>
+                        <label><input type="radio" name="q29" value="NO"> NO</label>
+                        <label><input type="radio" name="q29" value="NOTGIVEN"> NOT GIVEN</label>
+                    </div>
+                    <div id="exp-29" class="explanation-box"></div>
+                </div>
+                <div class="yn-question" id="q30-container">
+                    <div class="question-text"><strong>30.</strong> People prefer to learn facts that are presented visually.</div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="q30" value="YES"> YES</label>
+                        <label><input type="radio" name="q30" value="NO"> NO</label>
+                        <label><input type="radio" name="q30" value="NOTGIVEN"> NOT GIVEN</label>
+                    </div>
+                    <div id="exp-30" class="explanation-box"></div>
+                </div>
+                <div class="yn-question" id="q31-container">
+                    <div class="question-text"><strong>31.</strong> <em>Mapping the Mind</em> is primarily a decorative book.</div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="q31" value="YES"> YES</label>
+                        <label><input type="radio" name="q31" value="NO"> NO</label>
+                        <label><input type="radio" name="q31" value="NOTGIVEN"> NOT GIVEN</label>
+                    </div>
+                    <div id="exp-31" class="explanation-box"></div>
+                </div>
+                <div class="yn-question" id="q32-container">
+                    <div class="question-text"><strong>32.</strong> <em>Mapping the Mind</em> leaves the readers to interpret the facts.</div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="q32" value="YES"> YES</label>
+                        <label><input type="radio" name="q32" value="NO"> NO</label>
+                        <label><input type="radio" name="q32" value="NOTGIVEN"> NOT GIVEN</label>
+                    </div>
+                    <div id="exp-32" class="explanation-box"></div>
+                </div>
+            </div>
+
+            <!-- Questions 33–37: Multiple Choice -->
+            <div class="quiz-card">
+                <div class="section-title">🔎 Questions 33–37</div>
+                <div style="background:#f0f4fa; padding:10px; border-radius:18px; margin-bottom:14px; font-size:0.7rem;">
+                    Choose the correct letter, <strong>A, B, C, or D</strong>.
+                </div>
+
+                <div class="mc-question"><div class="question-text"><strong>33.</strong> According to the writer, Carter's background in journalism means that:</div>
+                    <div class="mc-group"><label><input type="radio" name="q33" value="A"> A. she has easy access to relevant sources.</label>
+                    <label><input type="radio" name="q33" value="B"> B. she cannot explain complex medical ideas.</label>
+                    <label><input type="radio" name="q33" value="C"> C. her writing style maintains the reader's interest.</label>
+                    <label><input type="radio" name="q33" value="D"> D. her presentation of information is more suited to newspapers.</label></div>
+                    <div id="exp-33" class="explanation-box"></div>
+                </div>
+                <div class="mc-question"><div class="question-text"><strong>34.</strong> When discussing how the brain works in controlling anger, Carter:</div>
+                    <div class="mc-group"><label><input type="radio" name="q34" value="A"> A. gives guidance to parents of young children.</label>
+                    <label><input type="radio" name="q34" value="B"> B. uses examples readers can relate to.</label>
+                    <label><input type="radio" name="q34" value="C"> C. admires the control shown by adults.</label>
+                    <label><input type="radio" name="q34" value="D"> D. criticizes the behaviour of children.</label></div>
+                    <div id="exp-34" class="explanation-box"></div>
+                </div>
+                <div class="mc-question"><div class="question-text"><strong>35.</strong> The writer feels that the way neuroscience is presented in <em>Mapping the Mind</em>:</div>
+                    <div class="mc-group"><label><input type="radio" name="q35" value="A"> A. will not give readers any new information.</label>
+                    <label><input type="radio" name="q35" value="B"> B. could make readers doubt scientific claims.</label>
+                    <label><input type="radio" name="q35" value="C"> C. will encourage more people to study neuroscience.</label>
+                    <label><input type="radio" name="q35" value="D"> D. will appeal to readers with no knowledge of the topic.</label></div>
+                    <div id="exp-35" class="explanation-box"></div>
+                </div>
+                <div class="mc-question"><div class="question-text"><strong>36.</strong> The writer especially likes the optical illusions in <em>Mapping the Mind</em> because they:</div>
+                    <div class="mc-group"><label><input type="radio" name="q36" value="A"> A. help people relate to the topic.</label>
+                    <label><input type="radio" name="q36" value="B"> B. are a long-standing scientific mystery.</label>
+                    <label><input type="radio" name="q36" value="C"> C. can teach us about the function of the eye.</label>
+                    <label><input type="radio" name="q36" value="D"> D. show something people have never seen before.</label></div>
+                    <div id="exp-36" class="explanation-box"></div>
+                </div>
+                <div class="mc-question"><div class="question-text"><strong>37.</strong> The writer says that <em>Mapping the Mind</em> operates as a "kiosk map" because:</div>
+                    <div class="mc-group"><label><input type="radio" name="q37" value="A"> A. it reveals our current position in terms of our knowledge of the brain.</label>
+                    <label><input type="radio" name="q37" value="B"> B. the reader can become lost in other textbooks about the brain.</label>
+                    <label><input type="radio" name="q37" value="C"> C. it describes specific areas of the brain such as the neo-cortex.</label>
+                    <label><input type="radio" name="q37" value="D"> D. its illustrations are particularly clear and accurate.</label></div>
+                    <div id="exp-37" class="explanation-box"></div>
+                </div>
+            </div>
+
+            <!-- Questions 38–40: Sentence endings (dropdown) -->
+            <div class="quiz-card">
+                <div class="section-title">✍️ Questions 38–40</div>
+                <div style="background:#f0f4fa; padding:10px; border-radius:18px; margin-bottom:14px; font-size:0.7rem;">
+                    Complete each sentence with the correct ending, <strong>A–G</strong>.<br>
+                    Write the correct letter.
+                </div>
+                <div class="ending-question"><div class="question-text"><strong>38.</strong> A book that uses terms such as "anterior cingulate cortex" ______________</div>
+                    <select class="ending-select" id="sel-38"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option></select>
+                    <div id="exp-38" class="explanation-box"></div>
+                </div>
+                <div class="ending-question"><div class="question-text"><strong>39.</strong> The use of three-dimensional illustrations in the book ___________________</div>
+                    <select class="ending-select" id="sel-39"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option></select>
+                    <div id="exp-39" class="explanation-box"></div>
+                </div>
+                <div class="ending-question"><div class="question-text"><strong>40.</strong> The inclusion of essays by research scientists in <em>Mapping the Mind</em> ______________</div>
+                    <select class="ending-select" id="sel-40"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option></select>
+                    <div id="exp-40" class="explanation-box"></div>
+                </div>
+                <div style="font-size:0.65rem; margin-top:10px; background:#f9f5eb; padding:6px; border-radius:12px;">
+                    <strong>Options A–G:</strong><br>
+                    A. makes a background in science essential for comprehension.<br>
+                    B. adds academic integrity to a popular approach.<br>
+                    C. is not helpful for checking particular data about the brain.<br>
+                    D. bores and confuses people.<br>
+                    E. generates more interest in the field of study and promotes research.<br>
+                    F. solves the difficulty of people's negative reactions to technical language.<br>
+                    G. has no clear purpose.
+                </div>
+            </div>
+
+            <button id="submitBtn" class="btn-submit">✅ Check Answers & Show Explanations</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Correct answers key
+    const CORRECT = {
+        q27: "NO", q28: "NO", q29: "NOTGIVEN", q30: "YES", q31: "NO", q32: "YES",
+        q33: "C", q34: "B", q35: "D", q36: "A", q37: "A",
+        q38: "D", q39: "F", q40: "B"
+    };
+
+    let submitted = false;
+
+    function getRadioValue(name) {
+        let radio = document.querySelector(`input[name="${name}"]:checked`);
+        return radio ? radio.value : "";
+    }
+
+    function getMultipleChoiceValue(qNum) {
+        let radio = document.querySelector(`input[name="q${qNum}"]:checked`);
+        return radio ? radio.value : "";
+    }
+
+    function getDropdownValue(id) {
+        let el = document.getElementById(id);
+        return el ? el.value : "";
+    }
+
+    function collectAnswers() {
+        return {
+            q27: getRadioValue("q27"), q28: getRadioValue("q28"), q29: getRadioValue("q29"),
+            q30: getRadioValue("q30"), q31: getRadioValue("q31"), q32: getRadioValue("q32"),
+            q33: getMultipleChoiceValue("33"), q34: getMultipleChoiceValue("34"),
+            q35: getMultipleChoiceValue("35"), q36: getMultipleChoiceValue("36"), q37: getMultipleChoiceValue("37"),
+            q38: getDropdownValue("sel-38"), q39: getDropdownValue("sel-39"), q40: getDropdownValue("sel-40")
+        };
+    }
+
+    function getExplanation(qNum, userAns, correctAns, type) {
+        const explanations = {
+            27: "Paragraph 1: 'We are visual creatures and rely on sight to serve as a judge of what is real and what is not.' This means our sense of reality depends on sight, contradicting the statement that it's independent. → NO.",
+            28: "The writer says 'I must have one because it can be hurt... But how do I know it really exists?' He questions whether reaction proves existence, so does not agree that ego must exist based solely on felt reactions. → NO.",
+            29: "The passage mentions 'beautifully rendered three-dimensional computer images' and 'brain-oriented artwork' but never mentions 'vibrant colours'. → NOT GIVEN.",
+            30: "Paragraph 3: 'The presentation style acknowledges our natural bias towards perceiving and learning information visually.' This indicates a preference for visual learning. → YES.",
+            31: "Paragraph 4: 'walks a pleasing line between college textbook and coffee table art book' — it serves both educational and decorative purposes, not primarily decorative. → NO.",
+            32: "Paragraph 5: 'allowing people to draw their own conclusions and connect the dots' — indeed leaves interpretation to readers. → YES.",
+            33: "Paragraph 5: 'Carter uses her background as a journalist to keep the reader engaged in the science.' → C (writing style maintains interest).",
+            34: "Paragraph 5: 'Carter uses familiar situations, like suppressing anger when we feel we have been insulted, to illustrate the neuroscience involved.' → B (uses relatable examples).",
+            35: "Paragraph 6: 'aim itself at an audience that is often forgotten: the general reader who wants to know more' — appeals to readers with no specialized knowledge. → D.",
+            36: "Paragraph 7: 'As a teacher, I am always searching for ways to make information relevant to the reader. Mapping the Mind does this by peppering... optical illusions' → A (help people relate to the topic).",
+            37: "Final paragraph: 'Rather than providing us with an academic textbook, Mapping the Mind serves as a sort of kiosk map saying \"you are here\" with a big red dot. shows us where we are' → A (reveals current position in knowledge).",
+            38: "Paragraph 3: 'Presenting the concept... by calling it the \"anterior cingulate cortex\" would probably put most readers to sleep' → bores and confuses people (D).",
+            39: "Paragraph 3: 'Showing the reader a three-dimensionally-oriented area ... grounds the anatomical vocabulary in something we can all understand' → solves difficulty of negative reactions to technical language (F).",
+            40: "Paragraph 6: 'Carter circumvents this problem by including the participation of research scientists... short directed essays' → adds academic integrity to a popular approach (B)."
+        };
+        let status = (userAns === correctAns) ? "✅ Correct" : "❌ Incorrect";
+        let userDisplay = (userAns === "") ? "(not answered)" : userAns;
+        if (type === 'yn') {
+            return `<strong>${status}</strong><br>Your answer: ${userDisplay} | Correct: ${correctAns}<br><br>📖 ${explanations[qNum]}`;
+        } else if (type === 'mc') {
+            return `<strong>${status}</strong><br>Your choice: ${userDisplay} | Correct answer: ${correctAns}<br><br>📖 ${explanations[qNum]}`;
+        } else {
+            let optMap = {A:"A. science background essential", B:"B. academic integrity", C:"C. not helpful for data", D:"D. bores and confuses", E:"E. generates interest", F:"F. solves negative reactions", G:"G. no clear purpose"};
+            let correctText = optMap[correctAns] || correctAns;
+            return `<strong>${status}</strong><br>Your letter: ${userDisplay || 'none'} | Correct: ${correctAns} (${correctText})<br><br>📖 ${explanations[qNum]}`;
+        }
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        const user = collectAnswers();
+        let totalScore = 0;
+
+        // Questions 27-32
+        for (let i=27; i<=32; i++) {
+            let q = `q${i}`;
+            let correct = CORRECT[q];
+            let userAns = user[q];
+            let isCorrect = (userAns === correct);
+            if (isCorrect) totalScore++;
+            let expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                expDiv.innerHTML = getExplanation(i, userAns, correct, 'yn');
+                expDiv.classList.add("show");
+            }
+        }
+        // 33-37 multiple choice
+        for (let i=33; i<=37; i++) {
+            let q = `q${i}`;
+            let correct = CORRECT[q];
+            let userAns = user[q];
+            let isCorrect = (userAns === correct);
+            if (isCorrect) totalScore++;
+            let expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                expDiv.innerHTML = getExplanation(i, userAns, correct, 'mc');
+                expDiv.classList.add("show");
+            }
+        }
+        // 38-40 dropdowns
+        for (let i=38; i<=40; i++) {
+            let correct = CORRECT[`q${i}`];
+            let userAns = user[`q${i}`];
+            let isCorrect = (userAns === correct);
+            if (isCorrect) totalScore++;
+            let expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                expDiv.innerHTML = getExplanation(i, userAns, correct, 'dropdown');
+                expDiv.classList.add("show");
+            }
+        }
+
+        document.getElementById("scoreDisplay").innerText = `${totalScore} / 14`;
+        // disable all interactive elements
+        document.querySelectorAll('input[type="radio"], select, .btn-submit').forEach(el => {
+            if (el.id !== "resetQuizBtn") el.disabled = true;
+        });
+        submitted = true;
+    }
+
+    function resetQuiz() {
+        submitted = false;
+        // clear all radio groups
+        let allRadios = document.querySelectorAll('input[type="radio"]');
+        allRadios.forEach(radio => radio.checked = false);
+        // clear dropdowns
+        for (let i=38; i<=40; i++) {
+            let sel = document.getElementById(`sel-${i}`);
+            if (sel) sel.value = "";
+        }
+        // hide all explanation boxes
+        for (let i=27; i<=40; i++) {
+            let exp = document.getElementById(`exp-${i}`);
+            if (exp) exp.classList.remove("show");
+        }
+        // re-enable
+        document.querySelectorAll('input[type="radio"], select').forEach(el => {
+            el.disabled = false;
+        });
+        document.getElementById("submitBtn").disabled = false;
+        document.getElementById("scoreDisplay").innerText = "0 / 14";
+    }
+
+    document.getElementById("submitBtn").addEventListener("click", evaluateQuiz);
+    document.getElementById("resetQuizBtn").addEventListener("click", resetQuiz);
+</script>
+</body>
+</html>
